@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="700" prefWidth="1200" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.MissionsController">
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox prefWidth="220" spacing="10" style="-fx-background-color:#f5f6fa; -fx-padding:20;">
+            <Label style="-fx-font-size:20; -fx-font-weight:bold; -fx-text-fill:#6a5af9;" text="Talentsia" />
+
+            <Button style="-fx-background-color:transparent;" text="Tableau de bord" />
+            <Button style="-fx-background-color:transparent;" text="Offres d'emploi" />
+            <Button style="-fx-background-color:transparent;" text="Entretiens" />
+            <Button style="-fx-background-color:transparent;" text="Formations" />
+            <Button style="-fx-background-color:transparent;" text="Messagerie" />
+            <Button style="-fx-background-color:transparent;" text="RH et Paie" />
+
+            <Button fx:id="freelanceBtn" style="-fx-background-color:#e9e7ff; -fx-text-fill:#6a5af9; -fx-font-weight:bold;" text="Freelance" />
+        </VBox>
+    </left>
+
+    <!-- TOP -->
+    <top>
+        <HBox spacing="10" style="-fx-background-color:white; -fx-padding:10; -fx-border-color:#eeeeee;">
+            <TextField fx:id="searchFieldd" prefWidth="400" promptText="Rechercher une mission..." />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button style="-fx-background-color:#f5f6fa;" text="Exporter" />
+            <Button onAction="#creerMission" style="-fx-background-color:#6a5af9; -fx-text-fill:white; -fx-padding:8 15;" text="Créer une mission" />
+        </HBox>
+    </top>
+
+    <!-- CENTER -->
+    <center>
+        <VBox spacing="20" style="-fx-background-color:#fafbff; -fx-padding:20;">
+
+            <!-- STATS -->
+            <HBox spacing="20">
+                <VBox prefWidth="200" style="-fx-background-color:white; -fx-padding:15;">
+                    <Label style="-fx-font-weight:bold;" text="Total" />
+                    <Label style="-fx-font-size:22; -fx-font-weight:bold;" text="4" />
+                </VBox>
+                <VBox prefWidth="200" style="-fx-background-color:white; -fx-padding:15;">
+                    <Label style="-fx-font-weight:bold;" text="En cours" />
+                    <Label style="-fx-font-size:22; -fx-font-weight:bold;" text="2" />
+                </VBox>
+                <VBox prefWidth="200" style="-fx-background-color:white; -fx-padding:15;">
+                    <Label style="-fx-font-weight:bold;" text="En attente" />
+                    <Label style="-fx-font-size:22; -fx-font-weight:bold;" text="1" />
+                </VBox>
+                <VBox prefWidth="200" style="-fx-background-color:white; -fx-padding:15;">
+                    <Label style="-fx-font-weight:bold;" text="Terminées" />
+                    <Label style="-fx-font-size:22; -fx-font-weight:bold;" text="1" />
+                </VBox>
+            </HBox>
+
+            <!-- FILTERS -->
+            <HBox spacing="10" style="-fx-padding:10;">
+                <ComboBox fx:id="statusFilter" promptText="Tous les statuts" style="-fx-padding:8;" />
+                <ComboBox fx:id="priorityFilter" promptText="Toutes les priorités" style="-fx-padding:8;" />
+            </HBox>
+
+            <!-- MISSIONS GRID -->
+            <GridPane fx:id="missionsGrid" hgap="20" vgap="20">
+                <!-- Les cartes de missions seront ajoutées dynamiquement par le controller -->
+            </GridPane>
+
+        </VBox>
+    </center>
+
+</BorderPane>

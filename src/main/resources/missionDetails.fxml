@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="700" prefWidth="1200" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.MissionsController">
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox prefWidth="300" spacing="10" style="-fx-background-color:#f5f6fa; -fx-padding:20;">
+            <Label style="-fx-font-size:18; -fx-font-weight:bold;" text="Détails de la mission" />
+
+            <VBox spacing="10" style="-fx-padding:10;">
+                <Label style="-fx-font-weight:bold;" text="Titre" />
+                <Label fx:id="titleLabel" text="Développement API REST complète" />
+            </VBox>
+
+            <VBox spacing="10" style="-fx-padding:10;">
+                <Label style="-fx-font-weight:bold;" text="Statut" />
+                <Label fx:id="statusLabel" style="-fx-text-fill:#6a5af9; -fx-font-weight:bold;" text="En cours" />
+            </VBox>
+
+            <VBox spacing="10" style="-fx-padding:10;">
+                <Label style="-fx-font-weight:bold;" text="Budget" />
+                <Label fx:id="budgetLabel" text="2500 DT" />
+            </VBox>
+
+            <VBox spacing="10" style="-fx-padding:10;">
+                <Label style="-fx-font-weight:bold;" text="Date de début" />
+                <Label fx:id="startDateLabel" text="25/01/2026" />
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- CENTER -->
+    <center>
+        <VBox spacing="20" style="-fx-padding:20;">
+
+            <!-- DESCRIPTION -->
+            <VBox style="-fx-background-color:white; -fx-padding:15;">
+                <Label style="-fx-font-weight:bold; -fx-font-size:16;" text="Description de la mission" />
+                <TextArea fx:id="descriptionArea" editable="false" style="-fx-padding:10;" />
+            </VBox>
+
+            <!-- PROGRESS -->
+            <VBox style="-fx-background-color:white; -fx-padding:15;">
+                <Label style="-fx-font-weight:bold; -fx-font-size:16;" text="Progression" />
+                <ProgressBar fx:id="progressBar" progress="0.65" style="-fx-accent: #6a5af9;" />
+                <Label style="-fx-alignment: CENTER_RIGHT;" text="65% complété" />
+            </VBox>
+
+            <!-- CLIENT & FREELANCE -->
+            <HBox spacing="20" style="-fx-background-color:white; -fx-padding:15;">
+                <VBox prefWidth="300" spacing="10">
+                    <Label style="-fx-font-weight:bold; -fx-font-size:16;" text="Client" />
+                    <Label fx:id="clientNameLabel" text="Nour Ben Ali" />
+                    <Label fx:id="clientCompanyLabel" text="TunisTech" />
+                </VBox>
+
+                <VBox prefWidth="300" spacing="10">
+                    <Label style="-fx-font-weight:bold; -fx-font-size:16;" text="Freelance assigné" />
+                    <Label fx:id="freelanceNameLabel" text="Ameni ben charrada" />
+                    <Label fx:id="freelanceRoleLabel" text="Développeur Full Stack" />
+                </VBox>
+            </HBox>
+
+            <!-- ACTIONS -->
+            <HBox spacing="10" style="-fx-background-color:white; -fx-padding:15;">
+                <Button style="-fx-background-color:#e9e7ff; -fx-text-fill:#6a5af9;" text="Exporter en PDF" />
+                <Button style="-fx-background-color:#e9e7ff; -fx-text-fill:#6a5af9;" text="Voir les documents" />
+                <Button style="-fx-background-color:#e9e7ff; -fx-text-fill:#6a5af9;" text="Historique complet" />
+            </HBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

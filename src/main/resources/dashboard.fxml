@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.DashboardController"
+            prefWidth="1200" prefHeight="700">
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox prefWidth="220" spacing="10" style="-fx-background-color:#f5f6fa; -fx-padding:20;">
+            <Label text="Talentsia"
+                   style="-fx-font-size:20; -fx-font-weight:bold; -fx-text-fill:#6a5af9;"/>
+
+            <Button text="Tableau de bord" style="-fx-background-color:transparent;"/>
+            <Button text="Offres d'emploi" style="-fx-background-color:transparent;"/>
+            <Button text="Entretiens" style="-fx-background-color:transparent;"/>
+            <Button text="Formations" style="-fx-background-color:transparent;"/>
+            <Button text="Messagerie" style="-fx-background-color:transparent;"/>
+            <Button text="RH et Paie" style="-fx-background-color:transparent;"/>
+
+            <Button fx:id="freelanceBtn" text="Freelance"
+                    style="-fx-background-color:#e9e7ff; -fx-text-fill:#6a5af9; -fx-font-weight:bold;"/>
+        </VBox>
+    </left>
+
+    <!-- TOP -->
+    <top>
+        <HBox spacing="10" style="-fx-background-color:white; -fx-padding:10; -fx-border-color:#eeeeee;">
+            <TextField fx:id="searchField" promptText="Rechercher..." prefWidth="400"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="MA"
+                   style="-fx-background-color:#6a5af9; -fx-text-fill:white; -fx-padding:8 15; -fx-background-radius:20;"/>
+        </HBox>
+    </top>
+
+    <!-- CENTER -->
+    <center>
+        <VBox spacing="20" style="-fx-background-color:#fafbff; -fx-padding:20;">
+
+            <!-- HEADER -->
+            <HBox spacing="20" style="-fx-background-color: linear-gradient(to right,#4e73df,#7b5cff); -fx-padding:25;">
+                <Circle radius="30" fill="white"/>
+                <VBox>
+                    <Label text="Dashboard Freelance"
+                           style="-fx-text-fill:white; -fx-font-size:22; -fx-font-weight:bold;"/>
+                    <Label text="Gérez vos missions, revenus et réputation"
+                           style="-fx-text-fill:white;"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="+ Créer service" onAction="#creerService"/>
+                <Button text="Gérer missions" onAction="#gererMissions"/>
+            </HBox>
+
+            <!-- CARDS -->
+            <HBox spacing="20">
+
+                <VBox prefWidth="200" style="-fx-background-color:white; -fx-padding:15;">
+                    <Label text="Missions actives"/>
+                    <Label text="12" style="-fx-font-size:22; -fx-font-weight:bold;" fx:id="activeMissionsLabel"/>
+                    <Label text="+3 ce mois" style="-fx-text-fill:green;"/>
+                </VBox>
+
+                <VBox prefWidth="200" style="-fx-background-color:white; -fx-padding:15;">
+                    <Label text="Revenus"/>
+                    <Label text="45,000 DT" style="-fx-font-size:22; -fx-font-weight:bold;" fx:id="revenueLabel"/>
+                    <Label text="+15%" style="-fx-text-fill:green;"/>
+                </VBox>
+
+                <VBox prefWidth="200" style="-fx-background-color:white; -fx-padding:15;">
+                    <Label text="Score"/>
+                    <Label text="4.8/5" style="-fx-font-size:22; -fx-font-weight:bold;" fx:id="scoreLabel"/>
+                </VBox>
+
+                <VBox prefWidth="200" style="-fx-background-color:white; -fx-padding:15;">
+                    <Label text="Profil"/>
+                    <Label text="95%" style="-fx-font-size:22; -fx-font-weight:bold;" fx:id="profileCompletionLabel"/>
+                    <ProgressBar fx:id="profileCompletionBar" progress="0.95"/>
+                </VBox>
+
+            </HBox>
+
+            <!-- CONTENT -->
+            <HBox spacing="20">
+
+                <VBox prefWidth="600" style="-fx-background-color:white; -fx-padding:15;">
+                    <Label text="Activité récente" style="-fx-font-size:16; -fx-font-weight:bold;"/>
+                    <ListView fx:id="recentActivityListView" prefHeight="250"/>
+                </VBox>
+
+                <VBox prefWidth="400" style="-fx-background-color:white; -fx-padding:15;">
+                    <Label text="Performance" style="-fx-font-size:16; -fx-font-weight:bold;"/>
+
+                    <BarChart fx:id="revenueChart" title="Revenus">
+                        <xAxis>
+                            <CategoryAxis label="Mois"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis label="DT"/>
+                        </yAxis>
+                    </BarChart>
+
+                    <PieChart fx:id="statusChart" title="Statut missions"/>
+                </VBox>
+
+            </HBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

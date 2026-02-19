@@ -1,0 +1,119 @@
+/* =========================
+   GLOBAL COLORS
+========================= */
+.root {
+    -fx-font-family: "Segoe UI", "Arial";
+    -fx-background-color: #fafbff;
+}
+
+.primary-color {
+    -fx-text-fill: #6a5af9;
+}
+
+.bg-primary {
+    -fx-background-color: #6a5af9;
+    -fx-text-fill: white;
+}
+
+.bg-primary-light {
+    -fx-background-color: #e9e7ff;
+    -fx-text-fill: #6a5af9;
+}
+
+.bg-sidebar {
+    -fx-background-color: #f5f6fa;
+}
+
+.bg-card {
+    -fx-background-color: white;
+    -fx-background-radius: 5;
+}
+
+.bg-section {
+    -fx-background-color: white;
+}
+
+.bg-light {
+    -fx-background-color: #f8f9fa;
+}
+
+.transparent-btn {
+    -fx-background-color: transparent;
+}
+
+.border-light {
+    -fx-border-color: #eeeeee;
+}
+
+.text-muted {
+    -fx-text-fill: #666666;
+}
+
+.text-success {
+    -fx-text-fill: green;
+}
+
+.title-lg {
+    -fx-font-size: 22;
+    -fx-font-weight: bold;
+}
+
+.title-md {
+    -fx-font-size: 18;
+    -fx-font-weight: bold;
+}
+
+.title-sm {
+    -fx-font-size: 16;
+    -fx-font-weight: bold;
+}
+
+.bold {
+    -fx-font-weight: bold;
+}
+
+.p-10 {
+    -fx-padding: 10;
+}
+
+.p-15 {
+    -fx-padding: 15;
+}
+
+.p-20 {
+    -fx-padding: 20;
+}
+
+.input {
+    -fx-padding: 8;
+}
+
+.btn-primary {
+    -fx-background-color: #6a5af9;
+    -fx-text-fill: white;
+    -fx-padding: 8 15;
+}
+
+.btn-light {
+    -fx-background-color: #f5f6fa;
+}
+
+.btn-soft {
+    -fx-background-color: #e9e7ff;
+    -fx-text-fill: #6a5af9;
+}
+
+.card {
+    -fx-background-color: white;
+    -fx-padding: 15;
+}
+
+.circle-primary {
+    -fx-fill: #e9e7ff;
+    -fx-stroke: #6a5af9;
+    -fx-stroke-width: 2;
+}
+
+.progress-primary {
+    -fx-accent: #6a5af9;
+}

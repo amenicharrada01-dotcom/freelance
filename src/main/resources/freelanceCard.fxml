@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controllers.freelanceCard"
+      style="-fx-background-color:white; -fx-padding:15; -fx-border-radius:5; -fx-border-color:#e0e0e0;">
+
+    <HBox spacing="15" style="-fx-alignment: CENTER_LEFT;">
+        <Circle radius="40" fill="#e9e7ff" stroke="#6a5af9" strokeWidth="2"/>
+        <VBox spacing="5">
+            <Label text="Mouhamed Khalifi" style="-fx-font-size:16; -fx-font-weight:bold;"/>
+            <Label text="Développeur Full Stack" style="-fx-font-size:14; -fx-text-fill:#6a5af9;"/>
+            <HBox spacing="10">
+                <Label text="Java" style="-fx-background-color:#e9e7ff; -fx-padding:3 8; -fx-border-radius:10;"/>
+                <Label text="Spring Boot" style="-fx-background-color:#e9e7ff; -fx-padding:3 8; -fx-border-radius:10;"/>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <VBox spacing="10" style="-fx-padding:15 0 0 0;">
+        <HBox spacing="10">
+            <Label text="Spécialité" style="-fx-font-weight:bold;"/>
+            <Label text="Développement Java" style="-fx-text-fill:#666666;"/>
+        </HBox>
+        <HBox spacing="10">
+            <Label text="Tarif journalier" style="-fx-font-weight:bold;"/>
+            <Label text="2500 DT" style="-fx-text-fill:#666666;"/>
+        </HBox>
+        <HBox spacing="10">
+            <Label text="Disponibilité" style="-fx-font-weight:bold;"/>
+            <Label text="Immédiate" style="-fx-text-fill:green; -fx-font-weight:bold;"/>
+        </HBox>
+        <HBox spacing="10">
+            <Label text="Note" style="-fx-font-weight:bold;"/>
+            <Label text="4.8/5" style="-fx-text-fill:#6a5af9; -fx-font-weight:bold;"/>
+        </HBox>
+    </VBox>
+
+    <HBox spacing="10" style="-fx-padding:15 0 0 0; -fx-alignment: CENTER_RIGHT;">
+        <Button text="Voir le profil" onAction="#voirProfil"
+                style="-fx-background-color:#f5f6fa; -fx-text-fill:#6a5af9; -fx-padding:5 10;"/>
+        <Button text="Contacter" onAction="#contacter"
+                style="-fx-background-color:#6a5af9; -fx-text-fill:white; -fx-padding:5 10;"/>
+    </HBox>
+
+</VBox>
